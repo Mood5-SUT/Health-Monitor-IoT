@@ -17,7 +17,7 @@ The repository includes both **real ESP32 hardware firmware** and a **Wokwi simu
 Inside the `Dataset/` folder, we analyzed two reference datasets to study ICU patient vital signs patterns, clinical risk categories, and realistic alert thresholds, and used them to build a custom dataset tailored to our monitoring use case:
 
 | Dataset File | Description |
-| --- | --- |
+| :--- | :--- |
 | `Dataset/human_vital_signs_dataset_2024.csv` (from `human_vital_signs_dataset_2024.csv.zip`, ~38.8 MB uncompressed) | Reference dataset used to study normal vs. abnormal human vital signs distributions (Heart Rate, SpO2, Body Temperature). |
 | `Dataset/ICU_Patient_Monitoring_Mortality_Prediction_15000.csv` | Reference ICU dataset used to study critical patient monitoring scenarios and risk patterns. |
 | `Dataset/our_dataset_fixed.csv` | Our custom dataset adapted from the reference datasets to match our ESP32 sensors, reliability states, and nurse alerting use case. |
@@ -39,12 +39,13 @@ Inside the `Dataset/` folder, we analyzed two reference datasets to study ICU pa
 ## Repository Structure
 
 | File / Folder | Description |
-| --- | --- |
+| :--- | :--- |
 | `dashboard.py` | Flask + Chart.js nurse dashboard with live MQTT status and alert acknowledgement API. |
 | `MQTT bridge.py` | Python MQTT-to-MySQL bridge with alert evaluation, fault detection, and offline watchdog. |
 | `schema.sql` | MySQL database schema for `iot_project` (`patients`, `devices`, `sensor_readings`, `alerts`, `alert_acknowledgements`). |
 | `System Architecture.png` | End-to-end system architecture diagram. |
 | `Database ERD.png` | Entity-Relationship Diagram for the `iot_project` database. |
+| `NodeMCU-32s-Datasheet.pdf` | Hardware datasheet and pinout reference for the ESP32 board. |
 | `Wokwi.zip` | Wokwi simulation bundle (`diagram.json`, starter `sketch.ino`, custom `max30102` & `bp-monitor` chips, wiring diagram, and project link). |
 | `Dataset/` | Reference datasets and our custom-adapted `our_dataset_fixed.csv`. |
 | `Docs/` | Project documentation and supporting references. |
@@ -52,10 +53,10 @@ Inside the `Dataset/` folder, we analyzed two reference datasets to study ICU pa
 
 ## Hardware Pinout (Real ESP32 Firmware)
 
-Based on the ESP32 firmware (`sketch_dec16a.ino`):
+Based on the ESP32 firmware (`sketch_dec16a.ino`) and [`NodeMCU-32s-Datasheet.pdf`](NodeMCU-32s-Datasheet.pdf):
 
 | Component | ESP32 Pin | Notes |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | **MAX30102** (SDA / SCL) | `GPIO 21` / `GPIO 22` | I2C (`Wire.begin(21, 22)`) |
 | **DS18B20** (DQ) | `GPIO 4` | Requires `4.7kΩ` pull-up resistor to `3.3V` |
 | **FSR Bed Sensor** (SIG) | `GPIO 34` | Analog input (`12-bit` ADC) |
@@ -154,19 +155,14 @@ pip install flask paho-mqtt mysql-connector-python pandas
 
 1. **Start Mosquitto** and **MySQL**.
 2. **Start the MQTT-to-MySQL Bridge:**
-
    ```bash
    python "MQTT bridge.py"
    ```
-
 3. **Start the Nurse Dashboard:**
-
    ```bash
    python dashboard.py
    ```
-
 4. Open your browser at:
-
    ```text
    http://localhost:5000
    ```
